@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Ti Mujer De Mi Vida ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rosa-pastel: #ffe5ec;
+            --rosa-fuerte: #ff4d6d;
+            --texto: #4a4e69;
+        }
+
+        body {
+            background-color: var(--rosa-pastel);
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+        }
+
+        #overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--rosa-pastel);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .btn-abrir {
+            padding: 20px 40px;
+            font-size: 1.8rem;
+            background: var(--rosa-fuerte);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(255, 77, 109, 0.4);
+            font-family: 'Dancing Script', cursive;
+            transition: transform 0.3s;
+        }
+
+        .btn-abrir:hover { transform: scale(1.1); }
+
+        .corazon-fondo {
+            position: fixed;
+            top: -10%;
+            font-size: 24px;
+            user-select: none;
+            z-index: -1;
+            animation: caer linear forwards;
+        }
+
+        @keyframes caer {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        #tarjeta {
+            background: white;
+            width: 90%;
+            max-width: 450px;
+            padding: 25px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.2);
+            text-align: center;
+            display: none; 
+            z-index: 10;
+            animation: entrada 0.8s ease-out;
+        }
+
+        @keyframes entrada {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        h1 {
+            color: var(--rosa-fuerte);
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            margin: 0 0 15px 0;
+        }
+
+        
+
+        #frame {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        #frame iframe, #frame video {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .dedicatoria {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.3rem;
+            color: #2b2d42;
+            line-height: 1.4;
+            padding: 15px;
+            background: #fffafa;
+            border-left: 5px solid var(--rosa-fuerte);
+            text-align: left;
+            margin: 15px 0;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+
+        .firma {
+            display: block;
+            font-weight: 600;
+            color: var(--rosa-fuerte);
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="overlay">
+        <button class="btn-abrir" onclick="comenzar()">Pulsa aquí, Cachetona ❤️</button>
+    </div>
+
+    <div id="tarjeta">
+        <h1>¡Feliz San Valentín!</h1>
+        
+        <div class="video-wrapper">
+        </div>
+        <div class="reproductor">
+             <iframe width="100%" height="225" src="https://www.youtube.com/embed/moFKxKShgCg?si=9zwdX9UmVK7PqZF_" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+     </div>
+        <div class="dedicatoria">
+            "Mujer, sé que he fallado como novio o persona, pero desde el fondo de mi corazón te amo como no tienes idea. Seguramente lo sabes... discúlpame si me porto mal a veces, es bonito que tú seas la que me corrija. No te di regalo físico pero te lo doy virtual. Te amo mucho, cachetona de mi vida, siempre lo serás ❤️."
+        </div>
+
+        <span class="firma">— Eduardo Miguel, el flaco que te ama ❤️</span>
+    </div>
+
+    <script>
+        function comenzar() {
+            document.getElementById('overlay').style.display = 'none';
+            document.getElementById('tarjeta').style.display = 'block';
+            
+            setInterval(crearCorazon, 350);
+        }
+
+        function crearCorazon() {
+            const corazon = document.createElement('div');
+            corazon.classList.add('corazon-fondo');
+            const emojis = ['❤️','💖','💗','🌸','💕'];
+            corazon.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+            corazon.style.left = Math.random() * 100 + 'vw';
+            corazon.style.animationDuration = Math.random() * 3 + 3 + 's';
+            corazon.style.opacity = Math.random() * 0.7 + 0.3;
+            document.body.appendChild(corazon);
+            setTimeout(() => { corazon.remove(); }, 5000);
+        }
+    </script>
+</body>
+</html>
